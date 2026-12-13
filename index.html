@@ -170,8 +170,11 @@
                                 <p class="text-xl text-cyan-400 mb-4">Interdisciplinary Program, Department of Music, National Taiwan Normal University</p>
                                 <div class="space-y-4 text-gray-300 text-lg leading-relaxed">
                                     <p>At the invitation of Professor Chi-Liang Lin, I led a workshop of three sessions, six to eight hours in all, for students in the interdisciplinary program of the Department of Music.</p>
+                                    <div id="mw-more" class="hidden space-y-4">
                                     <p>I have grown aquatic plants for many years, so I combined nano aquascaping with a digital, interactive sensing device. Participants built a micro wetland, drove a small diaphragm pump from an ESP32 board, and made sound with it. We treated it as a sensing application of a micro wetland environment: light, water and sound.</p>
                                     <p>In a short time, I wanted students to see how an interactive system is built, and how its signals are translated into creative work. I kept the build simple, and everyone finished it. I hope that later they will find their own paths and their own language.</p>
+                                    </div>
+                                    <button type="button" id="mw-toggle" class="text-cyan-400 hover:underline text-base font-bold" aria-expanded="false" aria-controls="mw-more">Read more ↓</button>
                                     <ul class="list-disc list-inside text-sm text-gray-400 space-y-1 pt-4 border-t border-gray-700">
                                         <li><span class="font-semibold text-gray-300">Role:</span> Workshop leader</li>
                                         <li><span class="font-semibold text-gray-300">Invited by:</span> Professor Chi-Liang Lin</li>
@@ -771,5 +774,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.classLis
 </script>
 <script data-goatcounter="https://breampan.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){var b=document.getElementById('mw-toggle'),m=document.getElementById('mw-more');if(!b||!m)return;
+b.addEventListener('click',function(){var open=m.classList.toggle('hidden')===false;b.setAttribute('aria-expanded',open);b.textContent=open?'Read less ↑':'Read more ↓';});})();
+</script>
 </body>
 </html>

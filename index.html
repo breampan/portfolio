@@ -149,11 +149,12 @@
             <h2 class="text-4xl font-bold text-center mb-6 text-cyan-400">About Me</h2>
             <div class="max-w-3xl mx-auto text-lg text-gray-300 leading-relaxed space-y-4">
                 <p>
-                    An experienced Sound Designer and Acoustic Engineer with over 5 years of experience in interactive and immersive audio design. I specialize in creating sound systems for hardware, AR/VR, and non-traditional environments. I am skilled in applying Human-Centered Design and systems-thinking to product development, and I leverage tools like Wwise to build compelling and technically robust audio experiences.
+                    An experienced Sound Designer and Acoustic Engineer with over 5 years of experience in interactive and immersive audio design.<span id="rm4" class="hidden"> I specialize in creating sound systems for hardware, AR/VR, and non-traditional environments. I am skilled in applying Human-Centered Design and systems-thinking to product development, and I leverage tools like Wwise to build compelling and technically robust audio experiences.</span>
                 </p>
-                <p>
+                <p id="rm5" class="hidden">
                     I am also the responsable of Dong Studio (咚莊頭藝術有限公司), an art company I co-founded in September 2026 with percussionist Hsiao-Tung Yuan (袁曉彤), through which we produce concerts such as <em>Dong's Thing</em>.
                 </p>
+                <button type="button" class="rm-toggle text-cyan-400 hover:underline text-base font-bold" data-target="rm4,rm5" aria-expanded="false" aria-controls="rm4 rm5">Read more ↓</button>
             </div>
         </section>
 
@@ -782,7 +783,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.classLis
 b.addEventListener('click',function(){var open=m.classList.toggle('hidden')===false;b.setAttribute('aria-expanded',open);b.textContent=open?'Read less ↑':'Read more ↓';});})();
 </script>
 <script>
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.rm-toggle');if(!b)return;var m=document.getElementById(b.getAttribute('data-target'));if(!m)return;var open=m.classList.toggle('hidden')===false;b.setAttribute('aria-expanded',open);b.textContent=open?'Read less ↑':'Read more ↓';});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.rm-toggle');if(!b)return;var ms=b.getAttribute('data-target').split(',').map(function(i){return document.getElementById(i)}).filter(Boolean);if(!ms.length)return;var open=ms[0].classList.contains('hidden');ms.forEach(function(m){m.classList.toggle('hidden',!open)});b.setAttribute('aria-expanded',open);b.textContent=open?'Read less ↑':'Read more ↓';});
 </script>
 </body>
 </html>

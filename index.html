@@ -169,12 +169,15 @@
                                 <h3 class="text-4xl font-bold mb-4 text-white">Micro Wetland Workshop</h3>
                                 <p class="text-xl text-cyan-400 mb-4">Interdisciplinary Program, Department of Music, National Taiwan Normal University</p>
                                 <div class="space-y-4 text-gray-300 text-lg leading-relaxed">
-                                    <p>At the invitation of Professor Chi-Liang Lin, I led a workshop of three sessions, six to eight hours in all, for students in the interdisciplinary program of the Department of Music.</p>
                                     <p>I have grown aquatic plants for many years, so I combined nano aquascaping with a digital, interactive sensing device. Participants built a micro wetland, drove a small diaphragm pump from an ESP32 board, and made sound with it. We treated it as a sensing application of a micro wetland environment: light, water and sound.</p>
+                                    <div id="mw-more" class="hidden space-y-4">
                                     <p>In a short time, I wanted students to see how an interactive system is built, and how its signals are translated into creative work. I kept the build simple, and everyone finished it. I hope that later they will find their own paths and their own language.</p>
+                                    </div>
+                                    <button type="button" id="mw-toggle" class="text-cyan-400 hover:underline text-base font-bold" aria-expanded="false" aria-controls="mw-more">Read more ↓</button>
                                     <ul class="list-disc list-inside text-sm text-gray-400 space-y-1 pt-4 border-t border-gray-700">
                                         <li><span class="font-semibold text-gray-300">Role:</span> Workshop leader</li>
                                         <li><span class="font-semibold text-gray-300">Invited by:</span> Professor Chi-Liang Lin</li>
+                                        <li><span class="font-semibold text-gray-300">Format:</span> Three sessions, six to eight hours in all</li>
                                         <li><a href="https://photos.app.goo.gl/tg6PqiwKiVzg9FTH8" class="text-cyan-400 hover:underline font-bold" target="_blank" rel="noopener">Full Album →</a></li>
                                     </ul>
                                 </div>
@@ -306,7 +309,8 @@
                         <h3 class="text-2xl font-semibold mb-2 text-white">Time-Layered Soundscape Map <span class="text-gray-400 font-normal">｜山城流域時光聲景地圖</span></h3>
                         <p class="text-sm text-gray-400 mb-4">Web Prototype &amp; Field Recording | Ongoing</p>
                         <p class="text-gray-300 mb-4">Before a new expressway opens, the sound of the Dajia River valley between Dongshi and Shigang is about to change for good. The old railway, the waterways buried under roads and the voices of the elders now live mostly in memory. This map is my attempt to keep what is disappearing: to record it while it can still be heard, and to put each sound back in the place where it belongs.</p>
-                        <p class="text-gray-300 mb-4">I want these sounds to keep their original meaning, as part of how people lived here rather than material to be sampled. So the map stays under fog until you walk or ride there yourself, and the voices of the people who live here are shared only after they have listened back and agreed. The video shows the ride along the Dongfeng greenway towards Shigang, beside the new expressway. This is a prototype, and it will keep growing.</p>
+                        <div id="rm1" class="hidden"><p class="text-gray-300 mb-4">I want these sounds to keep their original meaning, as part of how people lived here rather than material to be sampled. So the map stays under fog until you walk or ride there yourself, and the voices of the people who live here are shared only after they have listened back and agreed. The video shows the ride along the Dongfeng greenway towards Shigang, beside the new expressway. This is a prototype, and it will keep growing.</p></div>
+                        <button type="button" class="rm-toggle text-cyan-400 hover:underline text-sm font-bold mb-2" data-target="rm1" aria-expanded="false" aria-controls="rm1">Read more ↓</button>
                         <div class="mt-4 space-x-4"><a href="https://panstudiollrl-dev.github.io/dongshi-soundmap/" class="text-cyan-400 hover:underline text-sm font-bold" target="_blank" rel="noopener">Open the map prototype →</a><a href="https://youtu.be/xQ1U-gT7mBA" class="text-gray-400 hover:underline text-sm" target="_blank" rel="noopener">Watch the ride</a><button type="button" id="invitation-open" class="text-gray-400 hover:underline text-sm">Watch the opening concert invitation</button></div>
                     </div>
                 </div>
@@ -413,7 +417,8 @@
                     <div class="p-6">
                         <h3 class="text-2xl font-semibold mb-2 text-white">My Seasonal Imprints <span class="text-gray-400 font-normal">｜我的四季印記</span></h3>
                         <p class="text-sm text-gray-400 mb-4">Co-Creator, Sound Design | 2024</p>
-                        <p class="text-gray-300 mb-4">Public art piece made with artist Syu Hong-Hui and about 60 students over two months and four sessions, shown at the General Education Expo at National Formosa University (Dec 2024). Syu taught plaster plant printing and I taught sound design. Students cast campus plants in plaster; I edited their field recordings into sound clips and built a sensor-triggered playback system, with contact speakers behind the plaster panels, set inside a wall of reclaimed window frames. Syu and I collected the old windows from Tainan and Taichung and designed the wooden wall frame together. We also turned old windows into planter boxes to bring a disused sink back to life, with a solar-powered automatic misting system I installed. Thanks to the friends who helped us build it and lent the power tools.</p>
+                        <p class="text-gray-300 mb-4">Public art piece made with artist Syu Hong-Hui and about 60 students over two months and four sessions, shown at the General Education Expo at National Formosa University (Dec 2024). Syu taught plaster plant printing and I taught sound design.<span id="rm3" class="hidden"> Students cast campus plants in plaster; I edited their field recordings into sound clips and built a sensor-triggered playback system, with contact speakers behind the plaster panels, set inside a wall of reclaimed window frames. Syu and I collected the old windows from Tainan and Taichung and designed the wooden wall frame together. We also turned old windows into planter boxes to bring a disused sink back to life, with a solar-powered automatic misting system I installed. Thanks to the friends who helped us build it and lent the power tools.</span></p>
+                        <button type="button" class="rm-toggle text-cyan-400 hover:underline text-sm font-bold mb-2" data-target="rm3" aria-expanded="false" aria-controls="rm3">Read more ↓</button>
                         <div class="mt-4 flex gap-5"><button type="button" id="si-open" class="text-cyan-400 hover:underline text-sm font-bold">View Gallery →</button><a href="https://photos.app.goo.gl/CWKewgMP9ExxN8CcA" class="text-cyan-400 hover:underline text-sm font-bold" target="_blank" rel="noopener">Full Album →</a></div>
                     </div>
                 </div>
@@ -442,7 +447,8 @@
                         <h3 class="text-2xl font-semibold mb-2 text-white">Feel Together — Taiwan Sound Lab / C-LAB</h3>
                         <p class="text-sm text-gray-400 mb-4">Control Interface Design &amp; Sound-to-Vibration Translation | 2023–2025</p>
                         <p class="text-gray-300 mb-4">A cultural-equity project of the Taoyuan Bureau of Cultural Affairs, ITRI and C-LAB (Taiwan Contemporary Culture Lab), made with the Deaf theatre company Duck Studio and neuroscientist Chen-Chung Lee: a vest that lets people feel music through the body. Workshops with the company reshaped the project, and they proposed the balloon method we explored together, one person speaking or singing against a balloon while the other listens with an ear on it.</p>
-                        <p class="text-gray-300 mb-4">My part: the sound-to-vibration mapping in Max for Live, a control interface that drives several vibration motors with different patterns at once, and live operation. The project ended in a performance where Deaf dancers improvised from the vibrations while the audience wore vests, and toured to the National Theater &amp; Concert Hall, the Taoyuan Iron Rose Music Festival and the National Museum of Taiwan Literature.</p>
+                        <div id="rm2" class="hidden"><p class="text-gray-300 mb-4">My part: the sound-to-vibration mapping in Max for Live, a control interface that drives several vibration motors with different patterns at once, and live operation. The project ended in a performance where Deaf dancers improvised from the vibrations while the audience wore vests, and toured to the National Theater &amp; Concert Hall, the Taoyuan Iron Rose Music Festival and the National Museum of Taiwan Literature.</p></div>
+                        <button type="button" class="rm-toggle text-cyan-400 hover:underline text-sm font-bold mb-2" data-target="rm2" aria-expanded="false" aria-controls="rm2">Read more ↓</button>
                         <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1">
                             <a href="https://www.youtube.com/watch?v=zs2h0DRaLbU" class="text-cyan-400 hover:underline text-sm font-bold" target="_blank">Documentation video →</a>
                             <a href="https://www.youtube.com/playlist?list=PLd1boACEhr-LfJFc6QTW0GChzh_XSrG-Y" class="text-cyan-400 hover:underline text-sm font-bold" target="_blank">Playlist →</a>
@@ -771,5 +777,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.classLis
 </script>
 <script data-goatcounter="https://breampan.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){var b=document.getElementById('mw-toggle'),m=document.getElementById('mw-more');if(!b||!m)return;
+b.addEventListener('click',function(){var open=m.classList.toggle('hidden')===false;b.setAttribute('aria-expanded',open);b.textContent=open?'Read less ↑':'Read more ↓';});})();
+</script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.rm-toggle');if(!b)return;var m=document.getElementById(b.getAttribute('data-target'));if(!m)return;var open=m.classList.toggle('hidden')===false;b.setAttribute('aria-expanded',open);b.textContent=open?'Read less ↑':'Read more ↓';});
+</script>
 </body>
 </html>

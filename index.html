@@ -117,6 +117,7 @@
         .si-thumbs img{height:56px;width:56px;object-fit:cover;border-radius:4px;opacity:.55;cursor:pointer;border:2px solid transparent;flex:none}
         .si-thumbs img.on{opacity:1;border-color:#06b6d4}
         @media (max-width:640px){.si-nav{width:32px;height:32px;font-size:16px}}
+        @media (min-width:1024px){.mw-show{height:15rem}}
     </style>
 </head>
 <body class="bg-gray-900 text-gray-200 antialiased">
@@ -178,12 +179,14 @@
                                         <li><span class="font-semibold text-gray-300">Role:</span> Workshop leader</li>
                                         <li><span class="font-semibold text-gray-300">Invited by:</span> Professor Chi-Liang Lin</li>
                                         <li><span class="font-semibold text-gray-300">Format:</span> Three sessions, six to eight hours in all</li>
+                                        <li><button type="button" id="mw-open" class="text-cyan-400 hover:underline font-bold">View Gallery →</button></li>
                                         <li><a href="https://photos.app.goo.gl/tg6PqiwKiVzg9FTH8" class="text-cyan-400 hover:underline font-bold" target="_blank" rel="noopener">Full Album →</a></li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="lg:w-1/2">
+                                <div id="mw-show" class="si-show mw-show rounded-lg border border-gray-700 mb-6" role="button" tabindex="0" aria-label="Open the Micro Wetland Workshop photo gallery"></div>
                                 <div class="video-wrapper rounded-lg overflow-hidden shadow-2xl bg-black border border-gray-700">
                                     <iframe 
                                         src="https://www.youtube.com/embed/dJI-utk6-NA" 
@@ -643,9 +646,10 @@ window.addEventListener('load',layout);setTimeout(layout,1500);})();
 
 <script>
 (function(){
-/* To add a photo: put si-NN.jpg (1280px), m-NN.jpg (800px), t-NN.jpg (200px) in images/seasonal/ and add one line below. c = site | workshop | frames | sound | boxes */
-var CATS={site:'Site',workshop:'Workshop & Prints',frames:'Frames & Wall',sound:'Sound',boxes:'Planter Boxes'};
-var SI=[
+/* Photo sets. To add a photo: put si-NN.jpg (1280px), m-NN.jpg (800px), t-NN.jpg (200px) in the set's folder and add one line to its list. c = one of the set's category keys. */
+var SEASONAL={dir:'images/seasonal/',label:'My Seasonal Imprints photos',
+cats:{site:'Site',workshop:'Workshop & Prints',frames:'Frames & Wall',sound:'Sound',boxes:'Planter Boxes'},
+items:[
 {n:"01",c:"site",en:"The corridor entrance, Center for General Education"},
 {n:"02",c:"site",en:"Early mockup of the installation in the corridor"},
 {n:"03",c:"site",en:"The campus"},
@@ -693,17 +697,56 @@ var SI=[
 {n:"45",c:"boxes",en:"A small planted glass box"},
 {n:"46",c:"boxes",en:"A small planted glass box hanging among the plants"},
 {n:"47",c:"boxes",en:"The planter boxes on the disused sink"}
-];
-function src(p,k){return 'images/seasonal/'+p+'-'+k.n+'.jpg';}
-function pick(arr,not){var a=arr.filter(function(x){return not.indexOf(x)<0;});return a[Math.floor(Math.random()*a.length)];}
+]};
+var WETLAND={dir:'images/wetland/',label:'Micro Wetland Workshop photos',
+cats:{wetland:'Wetland',circuit:'Circuit & Sound',session:'Session'},
+items:[
+{n:"01",c:"wetland",en:"Aquatic plants in a small plastic box"},
+{n:"02",c:"wetland",en:"Moss and aquatic plants in a tub, with tweezers"},
+{n:"03",c:"wetland",en:"A finished micro wetland in a clear tank"},
+{n:"04",c:"wetland",en:"A micro wetland seen from above"},
+{n:"05",c:"wetland",en:"Placing a tube in a planted tank"},
+{n:"06",c:"circuit",en:"A WS2812 LED board, wired up"},
+{n:"07",c:"circuit",en:"Two speakers and a circuit board inside the lid"},
+{n:"08",c:"circuit",en:"The speakers and circuit board wired in the lid"},
+{n:"09",c:"circuit",en:"A breadboard circuit hanging by its wires"},
+{n:"10",c:"circuit",en:"A pump on the tank lid, wired to a breadboard"},
+{n:"11",c:"circuit",en:"Pump, speaker and breadboard on the tank lid"},
+{n:"12",c:"session",en:"Connecting a sensor, with a wiring diagram on the laptop"},
+{n:"13",c:"session",en:"Connecting a soil moisture sensor"},
+{n:"14",c:"session",en:"Testing a finished tank, with laptops beside it"},
+{n:"15",c:"session",en:"NTNU College of Music"}
+]};
+function src(set,p,k){return set.dir+p+'-'+k.n+'.jpg';}
 
-/* floating photos in the card: a slow river of photos. New ones drift in from the right and push the old ones out to the left; at most about three are in view. Drag or swipe to move it by hand; it keeps flowing when you let go. */
-var show=document.getElementById('si-show');
-if(show){
+/* gallery: one viewer shared by every photo set */
+var modal=document.getElementById('si-modal');
+var tabsEl=document.getElementById('si-tabs'),thumbsEl=document.getElementById('si-thumbs'),img=document.getElementById('si-img'),cap=document.getElementById('si-cap'),playBtn=document.getElementById('si-play');
+var cur=SEASONAL,cat='all',list=cur.items.slice(),idx=0,timer=null,lastFocus=null;
+function renderTabs(){tabsEl.innerHTML='';[['all','All']].concat(Object.keys(cur.cats).map(function(k){return [k,cur.cats[k]];})).forEach(function(t){var b=document.createElement('button');b.type='button';b.className='si-tab'+(t[0]===cat?' on':'');b.textContent=t[1];b.onclick=function(){cat=t[0];list=cat==='all'?cur.items.slice():cur.items.filter(function(x){return x.c===cat;});idx=0;renderTabs();renderThumbs();go(0);};tabsEl.appendChild(b);});}
+function renderThumbs(){thumbsEl.innerHTML='';list.forEach(function(k,i){var t=document.createElement('img');t.loading='lazy';t.src=src(cur,'t',k);t.alt=k.en;t.onclick=function(){go(i);};thumbsEl.appendChild(t);});}
+function go(i){idx=(i+list.length)%list.length;var k=list[idx];img.src=src(cur,'si',k);img.alt=k.en;cap.innerHTML='';cap.appendChild(document.createTextNode(k.en));var sm=document.createElement('small');sm.textContent=(idx+1)+' / '+list.length;cap.appendChild(sm);Array.prototype.forEach.call(thumbsEl.children,function(t,j){t.classList.toggle('on',j===idx);if(j===idx&&t.scrollIntoView)t.scrollIntoView({block:'nearest',inline:'center'});});}
+function stop(){clearInterval(timer);timer=null;playBtn.classList.remove('on');playBtn.textContent='Shuffle play';}
+function open(set,i){if(!modal)return;cur=set;lastFocus=document.activeElement;modal.setAttribute('aria-label',set.label);modal.classList.add('open');document.body.style.overflow='hidden';cat='all';list=cur.items.slice();renderTabs();renderThumbs();go(typeof i==='number'?i:0);document.getElementById('si-close').focus();}
+function close(){modal.classList.remove('open');document.body.style.overflow='';stop();if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+if(modal){
+document.getElementById('si-close').onclick=close;
+document.getElementById('si-prev').onclick=function(){stop();go(idx-1);};
+document.getElementById('si-next').onclick=function(){stop();go(idx+1);};
+playBtn.onclick=function(){if(timer){stop();return;}playBtn.classList.add('on');playBtn.textContent='Pause';timer=setInterval(function(){go(Math.floor(Math.random()*list.length));},3500);};
+modal.addEventListener('click',function(e){if(e.target===modal)close();});
+document.addEventListener('keydown',function(e){if(!modal.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft'){stop();go(idx-1);}else if(e.key==='ArrowRight'){stop();go(idx+1);}});
+var sx=null;img.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});img.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){stop();go(idx+(dx<0?1:-1));}});
+}
+
+/* floating photos: a slow river of photos. New ones drift in from the right and push the old ones out to the left; at most about three are in view. Drag or swipe to move it by hand; it keeps flowing when you let go. Click a photo to open it in the gallery. */
+function river(show,set){
+if(!show)return;
+var SI=set.items;
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 var bag=[],lastIdx=-1,items=[],t=0,prev=null,vis=true,sizeKey='',drag=null,dragged=false,vx=0,flow=1;
 function nextIdx(){if(!bag.length){bag=SI.map(function(_,i){return i;});for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=bag[i];bag[i]=bag[j];bag[j]=x;}if(bag.length>1&&bag[bag.length-1]===lastIdx)bag.unshift(bag.pop());}lastIdx=bag.pop();return lastIdx;}
-function spawn(x,front){var n=nextIdx(),k=SI[n],el=document.createElement('div'),im=document.createElement('img'),ref=front?items[0]:items[items.length-1];el.className='si-item';el.setAttribute('data-i',n);im.alt='';im.decoding='async';im.src=src('m',k);el.appendChild(im);show.appendChild(el);var it={el:el,x:x,ph:Math.random()*6.28,r:Math.random()*4-2,lane:ref?1-ref.lane:0};if(front)items.unshift(it);else items.push(it);sizeKey='';}
+function spawn(x,front){var n=nextIdx(),k=SI[n],el=document.createElement('div'),im=document.createElement('img'),ref=front?items[0]:items[items.length-1];el.className='si-item';el.setAttribute('data-i',n);im.alt='';im.decoding='async';im.src=src(set,'m',k);el.appendChild(im);show.appendChild(el);var it={el:el,x:x,ph:Math.random()*6.28,r:Math.random()*4-2,lane:ref?1-ref.lane:0};if(front)items.unshift(it);else items.push(it);sizeKey='';}
 function frame(ts){requestAnimationFrame(frame);if(document.hidden||!vis){prev=null;return;}
 var W=show.clientWidth,H=show.clientHeight;if(!W)return;
 var dt=prev===null?0:Math.min((ts-prev)/1000,.1);prev=ts;t+=dt;
@@ -730,27 +773,12 @@ function endDrag(e){if(!drag||e.pointerId!==drag.id)return;drag=null;show.style.
 show.addEventListener('pointerup',endDrag);show.addEventListener('pointercancel',endDrag);
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(show);}
 requestAnimationFrame(frame);
+show.addEventListener('click',function(e){if(dragged){dragged=false;return;}var it=e.target.closest&&e.target.closest('.si-item');open(set,it?+it.getAttribute('data-i'):0);});
+show.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(set,0);}});
 }
-
-/* gallery */
-var modal=document.getElementById('si-modal');if(!modal)return;
-var tabsEl=document.getElementById('si-tabs'),thumbsEl=document.getElementById('si-thumbs'),img=document.getElementById('si-img'),cap=document.getElementById('si-cap'),playBtn=document.getElementById('si-play');
-var cat='all',list=SI.slice(),idx=0,timer=null,lastFocus=null;
-function renderTabs(){tabsEl.innerHTML='';[['all','All']].concat(Object.keys(CATS).map(function(k){return [k,CATS[k]];})).forEach(function(t){var b=document.createElement('button');b.type='button';b.className='si-tab'+(t[0]===cat?' on':'');b.textContent=t[1];b.onclick=function(){cat=t[0];list=cat==='all'?SI.slice():SI.filter(function(x){return x.c===cat;});idx=0;renderTabs();renderThumbs();go(0);};tabsEl.appendChild(b);});}
-function renderThumbs(){thumbsEl.innerHTML='';list.forEach(function(k,i){var t=document.createElement('img');t.loading='lazy';t.src=src('t',k);t.alt=k.en;t.onclick=function(){go(i);};thumbsEl.appendChild(t);});}
-function go(i){idx=(i+list.length)%list.length;var k=list[idx];img.src=src('si',k);img.alt=k.en;cap.innerHTML='';cap.appendChild(document.createTextNode(k.en));var sm=document.createElement('small');sm.textContent=(idx+1)+' / '+list.length;cap.appendChild(sm);Array.prototype.forEach.call(thumbsEl.children,function(t,j){t.classList.toggle('on',j===idx);if(j===idx&&t.scrollIntoView)t.scrollIntoView({block:'nearest',inline:'center'});});}
-function stop(){clearInterval(timer);timer=null;playBtn.classList.remove('on');playBtn.textContent='Shuffle play';}
-function open(i){lastFocus=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden';cat='all';list=SI.slice();renderTabs();renderThumbs();go(typeof i==='number'?i:0);document.getElementById('si-close').focus();}
-function close(){modal.classList.remove('open');document.body.style.overflow='';stop();if(lastFocus&&lastFocus.focus)lastFocus.focus();}
-document.getElementById('si-close').onclick=close;
-document.getElementById('si-prev').onclick=function(){stop();go(idx-1);};
-document.getElementById('si-next').onclick=function(){stop();go(idx+1);};
-playBtn.onclick=function(){if(timer){stop();return;}playBtn.classList.add('on');playBtn.textContent='Pause';timer=setInterval(function(){go(Math.floor(Math.random()*list.length));},3500);};
-modal.addEventListener('click',function(e){if(e.target===modal)close();});
-document.addEventListener('keydown',function(e){if(!modal.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft'){stop();go(idx-1);}else if(e.key==='ArrowRight'){stop();go(idx+1);}});
-var sx=null;img.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});img.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){stop();go(idx+(dx<0?1:-1));}});
-if(show){show.addEventListener('click',function(e){if(dragged){dragged=false;return;}var it=e.target.closest&&e.target.closest('.si-item');open(it?+it.getAttribute('data-i'):0);});show.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(0);}});}
-var ob=document.getElementById('si-open');if(ob)ob.addEventListener('click',function(e){e.preventDefault();open(0);});
+river(document.getElementById('si-show'),SEASONAL);
+river(document.getElementById('mw-show'),WETLAND);
+[['si-open',SEASONAL],['mw-open',WETLAND]].forEach(function(p){var b=document.getElementById(p[0]);if(b)b.addEventListener('click',function(e){e.preventDefault();open(p[1],0);});});
 })();
 </script>
 
